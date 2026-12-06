@@ -1,0 +1,20 @@
+﻿rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/results/{caseId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(
+             ['score', 'conclusionCorrect', 'flaggedIds', 'timelineOrder', 'submittedAt'])
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= 100
+        && request.resource.data.conclusionCorrect is bool
+        && request.resource.data.flaggedIds is list
+        && request.resource.data.timelineOrder is list
+        && request.resource.data.submittedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}

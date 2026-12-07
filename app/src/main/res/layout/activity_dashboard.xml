@@ -1,35 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/zc_bg"
     android:orientation="vertical"
-    android:padding="@dimen/zc_space_m">
+    android:paddingStart="@dimen/zc_space_m"
+    android:paddingTop="@dimen/zc_space_s"
+    android:paddingEnd="@dimen/zc_space_m">
 
-    <TextView
-        style="@style/ZeroCase.Text.Label"
-        android:layout_width="wrap_content"
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/dashboard_label" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <TextView
-        style="@style/ZeroCase.Text.Title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/dashboard_title" />
+        <TextView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_panel_active"
+            android:gravity="center"
+            android:text="ZC"
+            android:textColor="@color/zc_cyan"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/ZeroCase.Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textSize="16sp" />
+
+            <TextView
+                style="@style/ZeroCase.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_label" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/logoutButton"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/action_logout"
+            android:textColor="@color/zc_red" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/signedInText"
         style="@style/ZeroCase.Text.Muted"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/zc_space_xs"
-        android:layout_marginBottom="@dimen/zc_space_l" />
+        android:layout_marginTop="@dimen/zc_space_xs" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/logoutButton"
-        style="@style/Widget.ZeroCase.Button.Danger"
+    <!-- Stats -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/action_logout" />
+        android:layout_marginTop="@dimen/zc_space_m"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            style="@style/Widget.ZeroCase.Panel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/zc_space_s"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                style="@style/ZeroCase.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/stat_solved"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/statSolved"
+                style="@style/ZeroCase.Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Widget.ZeroCase.Panel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/zc_space_s"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                style="@style/ZeroCase.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/stat_score"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/statScore"
+                style="@style/ZeroCase.Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Widget.ZeroCase.Panel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                style="@style/ZeroCase.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/stat_rank"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/statRank"
+                style="@style/ZeroCase.Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/zc_magenta"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/ZeroCase.Text.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/zc_space_l"
+        android:layout_marginBottom="@dimen/zc_space_s"
+        android:text="@string/dashboard_active" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorColor="@color/zc_cyan"
+        app:trackColor="@color/zc_border" />
+
+    <TextView
+        android:id="@+id/errorText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/zc_space_s"
+        android:textColor="@color/zc_red"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/caseList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/zc_space_m" />
 </LinearLayout>

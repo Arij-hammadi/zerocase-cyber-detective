@@ -1,0 +1,86 @@
+{
+  "id": "case_003",
+  "title": "The Missing Research Files",
+  "difficulty": "INTERMEDIATE",
+  "category": "Digital Forensics",
+  "briefing": "On Wednesday morning, the lead researcher of Project Orion found the shared research folder empty. 312 files - two years of results - are gone, and the nightly backup did not save them.",
+  "objective": "Analyze the access logs, rebuild the timeline and identify what happened to the files.",
+  "evidence": [
+    { "id": "ev_acl", "type": "PERMISSIONS", "title": "Folder permissions",
+      "content": "/research/orion\ndr.salem: owner (read/write)\ny.benali: read/write (granted 'temporarily' 6 months ago)", "x": 24, "y": 24 },
+    { "id": "ev_usb", "type": "ENDPOINT", "title": "USB device report",
+      "content": "Workstation LAB-14\nUSB mass storage 'SanDisk 64GB'\nMounted 17:39 - removed 17:56", "x": 240, "y": 40 },
+    { "id": "ev_dlp", "type": "DLP_ALERT", "title": "DLP alert",
+      "content": "17:52 - 1.8 GB upload to a personal cloud drive\nSeverity: LOW\nStatus: not reviewed", "x": 24, "y": 240 },
+    { "id": "ev_hr", "type": "HR_RECORD", "title": "HR record",
+      "content": "y.benali - research intern\nContract end: Tuesday 18:00", "x": 240, "y": 260 },
+    { "id": "ev_vpn", "type": "VPN", "title": "VPN session",
+      "content": "dr.salem - Tuesday 22:30\nHome ISP (Tunis), 12 minutes, read-only", "x": 456, "y": 150 }
+  ],
+  "links": [
+    { "from": "ev_acl", "to": "ev_hr" },
+    { "from": "ev_hr", "to": "ev_usb" },
+    { "from": "ev_usb", "to": "ev_dlp" }
+  ],
+  "logs": [
+    { "id": "log_1", "timestamp": "09:15:22", "actor": "dr.salem", "ip": "10.20.1.5", "action": "FILE_EDIT", "status": "OK", "detail": "orion_results_v3.xlsx" },
+    { "id": "log_2", "timestamp": "17:41:08", "actor": "y.benali", "ip": "10.20.3.22", "action": "FILE_COPY", "status": "WARN", "detail": "312 files from /research/orion to USB drive E:" },
+    { "id": "log_3", "timestamp": "17:52:30", "actor": "y.benali", "ip": "10.20.3.22", "action": "UPLOAD", "status": "WARN", "detail": "orion.zip (1.8 GB) to a personal cloud drive" },
+    { "id": "log_4", "timestamp": "17:58:04", "actor": "y.benali", "ip": "10.20.3.22", "action": "FILE_DELETE", "status": "WARN", "detail": "312 files deleted in /research/orion" },
+    { "id": "log_5", "timestamp": "17:59:10", "actor": "y.benali", "ip": "10.20.3.22", "action": "RECYCLE_BIN_EMPTY", "status": "WARN", "detail": "Shared recycle bin emptied" },
+    { "id": "log_6", "timestamp": "18:00:00", "actor": "svc-backup", "ip": "10.20.0.2", "action": "BACKUP_JOB", "status": "INFO", "detail": "Nightly backup: /research/orion is empty" },
+    { "id": "log_7", "timestamp": "18:05:00", "actor": "hr-system", "ip": "10.20.0.9", "action": "ACCOUNT_DISABLED", "status": "INFO", "detail": "y.benali disabled (end of contract)" },
+    { "id": "log_8", "timestamp": "22:30:15", "actor": "dr.salem", "ip": "41.230.12.8", "action": "VPN_LOGIN", "status": "OK", "detail": "Home connection, read-only" }
+  ],
+  "messages": [
+    { "id": "msg_1", "from": "y.benali@helixlab.tn", "to": "orion-team@helixlab.tn", "date": "Tue 17:35",
+      "subject": "Last day - thank you!",
+      "body": "Hi everyone,\n\nToday is my last day at the lab. Thank you for these six months! I am taking copies of my notes for my thesis so I can keep working on it.\n\nYoussef",
+      "urls": [] },
+    { "id": "msg_2", "from": "dr.salem@helixlab.tn", "to": "it-support@helixlab.tn", "date": "Wed 08:20",
+      "subject": "Orion folder is EMPTY",
+      "body": "The whole /research/orion folder is empty this morning. I connected briefly last night over VPN to read an email, nothing else. Did the backup break?",
+      "urls": [] }
+  ],
+  "indicators": [
+    { "id": "ind_1", "targetId": "ev_acl", "label": "Intern kept write access to a sensitive folder", "correct": true,
+      "explanation": "Excessive privilege: 'temporary' access was never reviewed or revoked." },
+    { "id": "ind_2", "targetId": "ev_usb", "label": "USB storage used just before the deletion", "correct": true,
+      "explanation": "Removable media is a common exfiltration channel." },
+    { "id": "ind_3", "targetId": "log_3", "label": "Large upload to a personal cloud drive", "correct": true,
+      "explanation": "1.8 GB leaving the network to a personal account is a strong exfiltration signal." },
+    { "id": "ind_4", "targetId": "log_5", "label": "Recycle bin emptied right after the deletion", "correct": true,
+      "explanation": "Anti-forensics: the user tried to make recovery and investigation harder." },
+    { "id": "ind_5", "targetId": "ev_dlp", "label": "DLP alert never reviewed", "correct": true,
+      "explanation": "The security control worked, but nobody reacted. Alerts need an owner." },
+    { "id": "ind_6", "targetId": "ev_hr", "label": "Activity minutes before the contract ended", "correct": true,
+      "explanation": "Departing employees are a known insider risk, especially on their last day." },
+    { "id": "ind_7", "targetId": "msg_1", "label": "Farewell email admits taking copies", "correct": true,
+      "explanation": "The user announced the copy himself, but company research is not personal notes." },
+    { "id": "ind_8", "targetId": "ev_vpn", "label": "Late VPN session by the project lead", "correct": false,
+      "explanation": "Read-only, 12 minutes, from her usual home ISP, hours after the deletion." },
+    { "id": "ind_9", "targetId": "log_1", "label": "Morning file edit by dr.salem", "correct": false,
+      "explanation": "Normal work by the folder owner." },
+    { "id": "ind_10", "targetId": "log_6", "label": "Backup job ran at 18:00", "correct": false,
+      "explanation": "The backup worked as designed. It simply ran after the deletion." }
+  ],
+  "timeline": [
+    { "id": "tl_1", "time": "09:15", "label": "Project lead edits the results file" },
+    { "id": "tl_2", "time": "17:35", "label": "Intern sends a farewell email" },
+    { "id": "tl_3", "time": "17:41", "label": "312 files copied to a USB drive" },
+    { "id": "tl_4", "time": "17:52", "label": "1.8 GB archive uploaded to a personal cloud" },
+    { "id": "tl_5", "time": "17:58", "label": "Files deleted, then recycle bin emptied" },
+    { "id": "tl_6", "time": "18:05", "label": "Intern account disabled by HR" }
+  ],
+  "conclusions": [
+    { "id": "c_1", "label": "Insider data theft followed by deletion (departing intern)", "correct": true,
+      "explanation": "Copy to USB, upload to a personal cloud, deletion and anti-forensics, all from y.benali before his account was disabled." },
+    { "id": "c_2", "label": "Backup system failure", "correct": false,
+      "explanation": "The backup ran correctly. It ran after the files had already been deleted." },
+    { "id": "c_3", "label": "External ransomware attack", "correct": false,
+      "explanation": "No encryption and no ransom note. Every action came from an internal account on an internal workstation." },
+    { "id": "c_4", "label": "The project lead deleted the files by mistake", "correct": false,
+      "explanation": "Her only session after 18:00 was read-only via VPN. The deletion came from y.benali at 17:58." }
+  ],
+  "debrief": "A departing intern with excessive permissions copied the research to a USB drive and a personal cloud, then deleted the originals and emptied the recycle bin to cover his tracks. Lessons: least privilege with periodic access reviews, revoke access before the last day (offboarding), give every DLP alert an owner, block USB storage on sensitive workstations, and follow the 3-2-1 backup rule with versioning so a deletion can be rolled back."
+}

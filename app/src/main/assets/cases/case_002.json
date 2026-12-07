@@ -1,0 +1,82 @@
+{
+  "id": "case_002",
+  "title": "The Midnight Login",
+  "difficulty": "INTERMEDIATE",
+  "category": "Authentication Security",
+  "briefing": "At 08:47 an HR assistant wrote to the helpdesk about strange phone notifications during the night. The identity provider shows activity on her account while she was at home, asleep.",
+  "objective": "Reconstruct the night's events and decide whether someone else accessed the account.",
+  "evidence": [
+    { "id": "ev_profile", "type": "EMPLOYEE", "title": "Employee profile",
+      "content": "n.karim - HR assistant, Tunis office\nWorking hours: 08:30 - 17:00\nMFA method: push notification\nRemote access: none", "x": 24, "y": 24 },
+    { "id": "ev_geo", "type": "GEOIP", "title": "IP lookup 185.220.101.4",
+      "content": "Country: Germany\nASN: hosting provider\nKnown Tor exit node", "x": 240, "y": 40 },
+    { "id": "ev_mfa", "type": "MFA_LOG", "title": "MFA push history",
+      "content": "00:03:55 push sent - DENIED\n00:04:02 push sent - DENIED\n00:04:11 push sent - APPROVED", "x": 24, "y": 240 },
+    { "id": "ev_rule", "type": "MAILBOX", "title": "New mailbox rule",
+      "content": "Forward every email containing 'salary' or 'invoice' to backup.nk@proton.me", "x": 240, "y": 260 },
+    { "id": "ev_device", "type": "ENDPOINT", "title": "Workstation HR-07",
+      "content": "Locked in the office since 17:12.\nNo remote access software installed.", "x": 456, "y": 150 }
+  ],
+  "links": [
+    { "from": "ev_profile", "to": "ev_device" },
+    { "from": "ev_geo", "to": "ev_mfa" },
+    { "from": "ev_mfa", "to": "ev_rule" }
+  ],
+  "logs": [
+    { "id": "log_1", "timestamp": "17:12:40", "actor": "n.karim", "ip": "10.10.2.15", "action": "LOGOUT", "status": "OK", "detail": "Workstation HR-07" },
+    { "id": "log_2", "timestamp": "00:03:41", "actor": "n.karim", "ip": "185.220.101.4", "action": "LOGIN", "status": "FAIL", "detail": "Invalid password (attempt 1)" },
+    { "id": "log_3", "timestamp": "00:03:47", "actor": "n.karim", "ip": "185.220.101.4", "action": "LOGIN", "status": "FAIL", "detail": "Invalid password (attempt 2)" },
+    { "id": "log_4", "timestamp": "00:03:55", "actor": "n.karim", "ip": "185.220.101.4", "action": "LOGIN", "status": "INFO", "detail": "Password accepted - MFA push sent" },
+    { "id": "log_5", "timestamp": "00:04:11", "actor": "n.karim", "ip": "185.220.101.4", "action": "LOGIN", "status": "OK", "detail": "MFA approved on 3rd push" },
+    { "id": "log_6", "timestamp": "00:06:30", "actor": "n.karim", "ip": "185.220.101.4", "action": "MAIL_RULE_CREATED", "status": "WARN", "detail": "Forward to backup.nk@proton.me" },
+    { "id": "log_7", "timestamp": "00:09:02", "actor": "n.karim", "ip": "185.220.101.4", "action": "FILE_DOWNLOAD", "status": "WARN", "detail": "payroll_Q4.xlsx (2.3 MB)" },
+    { "id": "log_8", "timestamp": "08:41:10", "actor": "n.karim", "ip": "10.10.2.15", "action": "LOGIN", "status": "OK", "detail": "Workstation HR-07" }
+  ],
+  "messages": [
+    { "id": "msg_1", "from": "n.karim@company.tn", "to": "helpdesk@company.tn", "date": "Tue 08:47",
+      "subject": "Strange notifications last night",
+      "body": "Hello,\n\nAround midnight my phone kept showing sign-in approval requests. I was half asleep, so I pressed Approve to make them stop. This morning everything looks normal. Should I worry?\n\nNadia",
+      "urls": [] }
+  ],
+  "indicators": [
+    { "id": "ind_1", "targetId": "log_2", "label": "Repeated failed logins", "correct": true,
+      "explanation": "Several wrong passwords within seconds point to brute force or password spraying." },
+    { "id": "ind_2", "targetId": "ev_geo", "label": "Login from a foreign hosting / Tor exit IP", "correct": true,
+      "explanation": "Attackers hide behind anonymizing infrastructure. The employee has no reason to use it." },
+    { "id": "ind_3", "targetId": "ev_mfa", "label": "MFA approved after repeated denials (MFA fatigue)", "correct": true,
+      "explanation": "The attacker spams push requests until the tired user approves one." },
+    { "id": "ind_4", "targetId": "log_5", "label": "Successful login at midnight, outside working hours", "correct": true,
+      "explanation": "The employee works 08:30 - 17:00 and has no remote access." },
+    { "id": "ind_5", "targetId": "ev_rule", "label": "New forwarding rule to an external address", "correct": true,
+      "explanation": "Forwarding rules give the attacker persistent access to future emails, even after a password reset." },
+    { "id": "ind_6", "targetId": "log_7", "label": "Payroll file downloaded minutes after login", "correct": true,
+      "explanation": "Quick access to sensitive data right after login is typical of data exfiltration." },
+    { "id": "ind_7", "targetId": "ev_device", "label": "The employee's workstation stayed locked in the office", "correct": true,
+      "explanation": "The legitimate device was not used, so the session came from somewhere else." },
+    { "id": "ind_8", "targetId": "msg_1", "label": "User admits approving unexpected prompts", "correct": true,
+      "explanation": "This confirms how the second factor was bypassed." },
+    { "id": "ind_9", "targetId": "log_8", "label": "Morning login from the office workstation", "correct": false,
+      "explanation": "This is the employee's normal behavior at the start of her day." },
+    { "id": "ind_10", "targetId": "log_1", "label": "Logout at 17:12", "correct": false,
+      "explanation": "A normal end-of-day logout. Nothing suspicious." }
+  ],
+  "timeline": [
+    { "id": "tl_1", "time": "17:12", "label": "Employee logs out from HR-07" },
+    { "id": "tl_2", "time": "00:03", "label": "Failed logins from 185.220.101.4" },
+    { "id": "tl_3", "time": "00:04", "label": "MFA push approved after repeated prompts" },
+    { "id": "tl_4", "time": "00:06", "label": "External forwarding rule created" },
+    { "id": "tl_5", "time": "00:09", "label": "payroll_Q4.xlsx downloaded" },
+    { "id": "tl_6", "time": "08:41", "label": "Employee logs in normally and reports the prompts" }
+  ],
+  "conclusions": [
+    { "id": "c_1", "label": "Account takeover via MFA fatigue", "correct": true,
+      "explanation": "Password known, MFA push bombing, anonymizing IP, persistence rule and data download." },
+    { "id": "c_2", "label": "The employee worked late from home", "correct": false,
+      "explanation": "Her workstation was locked in the office, she has no remote access, and the IP is a Tor exit node." },
+    { "id": "c_3", "label": "Failed attack - no access obtained", "correct": false,
+      "explanation": "log_5 shows a successful login, followed by a forwarding rule and a download." },
+    { "id": "c_4", "label": "The employee stole payroll data herself", "correct": false,
+      "explanation": "She reported the prompts herself, and the activity came from an anonymizing IP while she was asleep." }
+  ],
+  "debrief": "The attacker already knew the password (probably reused or phished) and bombarded the user with MFA push requests until one was approved: MFA fatigue. Defenses: number matching or FIDO2 security keys instead of simple push, alerts on unusual locations and new forwarding rules, and training users to deny any prompt they did not trigger and to report it immediately."
+}

@@ -1,0 +1,78 @@
+{
+  "id": "case_001",
+  "title": "The Fake Scholarship Email",
+  "difficulty": "BEGINNER",
+  "category": "Phishing Investigation",
+  "briefing": "A second-year student received an email offering a full scholarship for next year. The offer expires in 24 hours. Minutes later the student clicked the link, and the web proxy raised an alert.",
+  "objective": "Decide whether the email is a phishing attempt and flag every indicator that proves it.",
+  "evidence": [
+    { "id": "ev_sender", "type": "EMAIL_HEADER", "title": "Sender",
+      "content": "From: Scholarship Office <scholarships@univ-grants-office.co>\nReply-To: claims.desk2026@gmail.com", "x": 24, "y": 24 },
+    { "id": "ev_auth", "type": "AUTH_RESULTS", "title": "Authentication results",
+      "content": "SPF: FAIL (185.234.72.19 not permitted)\nDKIM: none\nDMARC: FAIL", "x": 240, "y": 40 },
+    { "id": "ev_link", "type": "URL", "title": "Embedded link",
+      "content": "Displayed: https://www.university.edu/scholarships\nActual: http://univ-grants-office.co/verify-login.php", "x": 24, "y": 240 },
+    { "id": "ev_attachment", "type": "ATTACHMENT", "title": "Attachment",
+      "content": "Scholarship_Form.pdf.exe (412 KB)", "x": 240, "y": 260 },
+    { "id": "ev_logo", "type": "IMAGE", "title": "University logo",
+      "content": "High-resolution official crest embedded in the email body.", "x": 456, "y": 150 }
+  ],
+  "links": [
+    { "from": "ev_sender", "to": "ev_auth" },
+    { "from": "ev_sender", "to": "ev_link" },
+    { "from": "ev_link", "to": "ev_attachment" }
+  ],
+  "logs": [
+    { "id": "log_1", "timestamp": "08:12:03", "actor": "mail-gateway", "ip": "185.234.72.19", "action": "MAIL_RECEIVED", "status": "WARN", "detail": "SPF fail, DMARC fail - delivered to inbox" },
+    { "id": "log_2", "timestamp": "08:14:40", "actor": "s.amri", "ip": "10.0.4.21", "action": "URL_CLICK", "status": "INFO", "detail": "univ-grants-office.co/verify-login.php" },
+    { "id": "log_3", "timestamp": "08:15:02", "actor": "web-proxy", "ip": "10.0.4.21", "action": "DOMAIN_LOOKUP", "status": "WARN", "detail": "univ-grants-office.co registered 3 days ago" },
+    { "id": "log_4", "timestamp": "08:16:20", "actor": "web-proxy", "ip": "10.0.4.21", "action": "HTTP_POST", "status": "FAIL", "detail": "Blocked: credentials form sent over plain HTTP" }
+  ],
+  "messages": [
+    { "id": "msg_1", "from": "scholarships@univ-grants-office.co", "to": "s.amri@university.edu", "date": "Mon 08:12",
+      "subject": "URGENT: Claim your 100% scholarship within 24h",
+      "body": "Dear Student,\n\nCongratulations! You have been selected for a full scholarship for the next academic year. To confirm your eligibility, log in with your university account within 24 hours using the secure link below. After this deadline your place will be given to another candidate.\n\nScholarship Office",
+      "urls": ["http://univ-grants-office.co/verify-login.php"] }
+  ],
+  "indicators": [
+    { "id": "ind_1", "targetId": "ev_sender", "label": "Look-alike sender domain", "correct": true,
+      "explanation": "The university uses university.edu. univ-grants-office.co is a different domain chosen to look official." },
+    { "id": "ind_2", "targetId": "ev_sender", "label": "Reply-To points to a free webmail address", "correct": true,
+      "explanation": "Replies would go to a Gmail account, not to the university." },
+    { "id": "ind_3", "targetId": "ev_auth", "label": "SPF and DMARC failures", "correct": true,
+      "explanation": "The sending server is not authorized to send mail for this domain." },
+    { "id": "ind_4", "targetId": "ev_link", "label": "Displayed link differs from the real destination", "correct": true,
+      "explanation": "The visible text shows the university site, but the real link goes elsewhere. Always hover before clicking." },
+    { "id": "ind_5", "targetId": "ev_link", "label": "Login page served over plain HTTP", "correct": true,
+      "explanation": "A real login page always uses HTTPS. Over HTTP, credentials travel in clear text." },
+    { "id": "ind_6", "targetId": "ev_attachment", "label": "Double extension .pdf.exe", "correct": true,
+      "explanation": "The file is a Windows executable disguised as a PDF." },
+    { "id": "ind_7", "targetId": "ev_logo", "label": "Official-looking university logo", "correct": false,
+      "explanation": "Logos are trivial to copy. Their presence proves nothing either way, so it is not an indicator." },
+    { "id": "ind_8", "targetId": "msg_1", "label": "Artificial urgency (24-hour deadline)", "correct": true,
+      "explanation": "Urgency pushes the victim to act before thinking. It is a classic social engineering lever." },
+    { "id": "ind_9", "targetId": "msg_1", "label": "Generic greeting: Dear Student", "correct": true,
+      "explanation": "A real scholarship office would use the student's name." },
+    { "id": "ind_10", "targetId": "log_3", "label": "Domain registered 3 days ago", "correct": true,
+      "explanation": "Phishing domains are usually registered just before the campaign." },
+    { "id": "ind_11", "targetId": "log_2", "label": "Click came from the campus network", "correct": false,
+      "explanation": "The click came from the student's own device on campus. This is expected and not suspicious in itself." }
+  ],
+  "timeline": [
+    { "id": "tl_1", "time": "08:12", "label": "Email delivered despite SPF and DMARC failures" },
+    { "id": "tl_2", "time": "08:14", "label": "Student clicks the embedded link" },
+    { "id": "tl_3", "time": "08:15", "label": "Proxy resolves a 3-day-old domain" },
+    { "id": "tl_4", "time": "08:16", "label": "Credentials form over HTTP blocked by the proxy" }
+  ],
+  "conclusions": [
+    { "id": "c_1", "label": "Phishing - credential harvesting", "correct": true,
+      "explanation": "Look-alike domain, failed SPF/DMARC, mismatched link and urgency are classic credential-harvesting signs." },
+    { "id": "c_2", "label": "Legitimate scholarship offer", "correct": false,
+      "explanation": "A real offer would come from university.edu, pass SPF/DMARC and use HTTPS." },
+    { "id": "c_3", "label": "Harmless marketing spam", "correct": false,
+      "explanation": "Spam does not imitate the university or ask for credentials." },
+    { "id": "c_4", "label": "Internal IT awareness test", "correct": false,
+      "explanation": "Phishing simulations use domains approved by IT. This one was blocked by the proxy." }
+  ],
+  "debrief": "Credential-harvesting phishing combines a trusted identity (the university), urgency and a link to a fake login page. Check the real sender domain, hover links before clicking and report suspicious mail. Technical controls (SPF, DKIM, DMARC, web proxy) catch many attacks, but this email was still delivered: user awareness remains the last line of defense."
+}

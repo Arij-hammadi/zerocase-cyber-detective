@@ -88,4 +88,29 @@
     <string name="action_ok">OK</string>
     <string name="result_title">Score %1$d / 100</string>
     <string name="result_breakdown">Conclusion: %1$d / 40\nIndicators: %2$d / 40\nTimeline: %3$d / 20\n\nThe full debrief arrives in Step 12.</string>
+    <!-- Debrief -->
+    <string name="debrief_label">Debrief</string>
+    <string name="debrief_verdict_correct">Case closed - correct conclusion</string>
+    <string name="debrief_verdict_wrong">Wrong conclusion</string>
+    <string name="debrief_out_of">/ 100</string>
+    <string name="score_part_conclusion">Conclusion</string>
+    <string name="score_part_indicators">Indicators</string>
+    <string name="score_part_timeline">Timeline</string>
+    <string name="score_part_value">%1$d / %2$d</string>
+    <string name="save_saving">Saving to your case file... (syncs automatically when online)</string>
+    <string name="save_done">Result saved to your case file.</string>
+    <string name="save_failed">Could not save your result.</string>
+    <string name="action_retry">Retry</string>
+    <string name="section_conclusion">Your conclusion</string>
+    <string name="section_supporting">Evidence supporting your conclusion</string>
+    <string name="section_contradicting">Evidence you found that contradicts your conclusion</string>
+    <string name="section_missed">Indicators you missed</string>
+    <string name="section_decoys">Decoys you flagged</string>
+    <string name="section_timeline">Real timeline</string>
+    <string name="section_lesson">Lesson learned</string>
+    <string name="timeline_ok">Correct position</string>
+    <string name="timeline_wrong">You placed it at step %1$d</string>
+    <string name="correct_answer_prefix">Correct answer: %1$s</string>
+    <string name="none_item">None.</string>
+    <string name="action_back_to_cases">Back to case files</string>
 </resources>

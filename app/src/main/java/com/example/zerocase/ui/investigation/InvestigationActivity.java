@@ -15,8 +15,10 @@ import com.example.zerocase.databinding.ActivityInvestigationBinding;
 import com.example.zerocase.domain.ScoreReport;
 import com.example.zerocase.ui.common.CaseUi;
 import com.example.zerocase.ui.common.EdgeToEdgeHelper;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.example.zerocase.ui.debrief.DebriefActivity;
 import com.google.android.material.tabs.TabLayoutMediator;
+
+import java.util.ArrayList;
 
 /** Investigation workspace: header + 4 tabs + verdict bar, sharing one InvestigationViewModel. */
 public class InvestigationActivity extends AppCompatActivity {
@@ -28,6 +30,7 @@ public class InvestigationActivity extends AppCompatActivity {
 
     private ActivityInvestigationBinding binding;
     private InvestigationViewModel viewModel;
+    private String caseId;
 
     /** The only way to open this screen: guarantees the case id is always provided. */
     public static Intent newIntent(Context context, String caseId) {
@@ -38,7 +41,7 @@ public class InvestigationActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        String caseId = getIntent().getStringExtra(EXTRA_CASE_ID);
+        caseId = getIntent().getStringExtra(EXTRA_CASE_ID);
         if (!AuthRepository.getInstance().isLoggedIn() || caseId == null) {
             finish();   // never run without a session or without a case
             return;
@@ -61,10 +64,8 @@ public class InvestigationActivity extends AppCompatActivity {
                 (tab, position) -> tab.setText(TAB_TITLES[position])).attach();
 
         binding.verdictButton.setOnClickListener(v -> {
-            ScoreReport existing = viewModel.getResult().getValue();
-            if (existing != null) {
-                showResult(existing);   // already submitted: just show the result again
-            } else if (getSupportFragmentManager().findFragmentByTag(VerdictSheet.TAG) == null) {
+            if (!viewModel.isSubmitted()
+                    && getSupportFragmentManager().findFragmentByTag(VerdictSheet.TAG) == null) {
                 new VerdictSheet().show(getSupportFragmentManager(), VerdictSheet.TAG);
             }
         });
@@ -73,10 +74,7 @@ public class InvestigationActivity extends AppCompatActivity {
         viewModel.getFlagged().observe(this, flagged ->
                 binding.flagCount.setText(getString(R.string.flags_count, flagged.size())));
         viewModel.getResult().observe(this, report -> {
-            if (report == null) return;
-            binding.verdictHint.setText(R.string.verdict_bar_done);
-            binding.verdictButton.setText(R.string.action_view_result);
-            if (viewModel.markResultShown()) showResult(report);   // once, not on every rotation
+            if (report != null && viewModel.markResultShown()) openDebrief(report);
         });
         viewModel.getError().observe(this, message -> {
             if (message != null) {
@@ -94,13 +92,14 @@ public class InvestigationActivity extends AppCompatActivity {
         CaseUi.tintChip(binding.difficultyChip, CaseUi.difficultyColor(this, c.getDifficulty()));
     }
 
-    /** TEMPORARY (Step 11): replaced by the Debrief screen + Firestore save in Step 12. */
-    private void showResult(ScoreReport r) {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(getString(R.string.result_title, r.getTotal()))
-                .setMessage(getString(R.string.result_breakdown,
-                        r.getConclusionPoints(), r.getIndicatorPoints(), r.getTimelinePoints()))
-                .setPositiveButton(R.string.action_ok, null)
-                .show();
+    /** The verdict is final: open the debrief and close the investigation. */
+    private void openDebrief(ScoreReport report) {
+        String conclusionId = report.getChosenConclusion() != null
+                ? report.getChosenConclusion().getId() : null;
+        startActivity(DebriefActivity.newIntent(this, caseId,
+                new ArrayList<>(viewModel.getFlaggedIds()),
+                new ArrayList<>(viewModel.getTimelineOrderIds()),
+                conclusionId));
+        finish();
     }
 }

@@ -33,5 +33,9 @@
         <activity
             android:name=".ui.dashboard.DashboardActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.investigation.InvestigationActivity"
+            android:exported="false" />
     </application>
 </manifest>

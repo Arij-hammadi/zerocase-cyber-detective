@@ -3,7 +3,6 @@ package com.example.zerocase.ui.dashboard;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -15,6 +14,7 @@ import com.example.zerocase.data.repository.AuthRepository;
 import com.example.zerocase.databinding.ActivityDashboardBinding;
 import com.example.zerocase.ui.auth.LoginActivity;
 import com.example.zerocase.ui.common.EdgeToEdgeHelper;
+import com.example.zerocase.ui.investigation.InvestigationActivity;
 
 /** Case files: stats header + list of investigations. */
 public class DashboardActivity extends AppCompatActivity {
@@ -77,10 +77,8 @@ public class DashboardActivity extends AppCompatActivity {
         binding.statRank.setText(rank);
     }
 
-    /** Step 8 replaces this Toast with the investigation screen. */
     private void openCase(CaseFile caseFile) {
-        Toast.makeText(this, getString(R.string.case_open_soon, caseFile.getTitle()),
-                Toast.LENGTH_SHORT).show();
+        startActivity(InvestigationActivity.newIntent(this, caseFile.getId()));
     }
 
     private void goToLogin() {

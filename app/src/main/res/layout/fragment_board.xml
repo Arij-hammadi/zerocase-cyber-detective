@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/zc_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/zc_space_m">
+
+        <!-- Collapsible briefing -->
+        <LinearLayout
+            style="@style/Widget.ZeroCase.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/briefingHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/ZeroCase.Text.Label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/briefing_label"
+                    android:textColor="@color/zc_magenta" />
+
+                <TextView
+                    android:id="@+id/briefingToggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="-"
+                    android:textColor="@color/zc_cyan"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/briefingBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/briefingText"
+                    style="@style/ZeroCase.Text.Briefing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/zc_space_s" />
+
+                <TextView
+                    style="@style/ZeroCase.Text.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/zc_space_s"
+                    android:text="@string/objective_label"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/objectiveText"
+                    style="@style/ZeroCase.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/ZeroCase.Text.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/zc_space_m"
+            android:text="@string/board_label" />
+
+        <TextView
+            style="@style/ZeroCase.Text.Muted"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/board_hint" />
+
+        <!-- HorizontalScrollView measures its child with an UNSPECIFIED width and ignores
+             layout_width: minWidth/minHeight force the board to keep its full size. -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/zc_space_s"
+            android:background="@drawable/bg_board">
+
+            <FrameLayout
+                android:id="@+id/boardCanvas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="720dp"
+                android:minHeight="520dp" />
+        </HorizontalScrollView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

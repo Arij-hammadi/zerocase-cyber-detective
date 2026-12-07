@@ -33,4 +33,24 @@
     <string name="rank_detective">Detective</string>
     <string name="case_open_soon">Opening %1$s (investigation screen: Step 8)</string>
     <string name="action_logout">Log out</string>
+
+    <!-- Investigation -->
+    <string name="action_back">Back</string>
+    <string name="tab_board">Board</string>
+    <string name="tab_logs">Logs</string>
+    <string name="tab_messages">Messages</string>
+    <string name="tab_timeline">Timeline</string>
+    <string name="flags_count">%1$d flags</string>
+    <string name="briefing_label">Case briefing</string>
+    <string name="objective_label">Objective</string>
+    <string name="board_label">Evidence board</string>
+    <string name="board_hint">Long-press a card to move it. Tap a card to inspect and flag.</string>
+    <string name="flagged_format">Flagged %1$d</string>
+    <string name="sheet_label">Inspect evidence</string>
+    <string name="sheet_indicators">Suspicious indicators</string>
+    <string name="sheet_hint">Flag only what you consider suspicious. Wrong flags cost points.</string>
+    <string name="sheet_empty">Nothing to flag on this item.</string>
+    <string name="placeholder_logs">Log viewer - built in Step 9</string>
+    <string name="placeholder_messages">Messages - built in Step 9</string>
+    <string name="placeholder_timeline">Timeline - built in Step 10</string>
 </resources>

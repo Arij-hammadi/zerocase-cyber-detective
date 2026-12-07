@@ -1,8 +1,18 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.ZeroCase" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.ZeroCase" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/zc_cyan</item>
+        <item name="colorOnPrimary">@color/zc_bg</item>
+        <item name="colorSecondary">@color/zc_magenta</item>
+        <item name="colorOnSecondary">@color/zc_bg</item>
+        <item name="colorError">@color/zc_red</item>
+        <item name="colorSurface">@color/zc_surface</item>
+        <item name="colorOnSurface">@color/zc_text</item>
+        <item name="colorOutline">@color/zc_border</item>
+        <item name="android:colorBackground">@color/zc_bg</item>
+        <item name="colorOnBackground">@color/zc_text</item>
+        <item name="android:windowBackground">@color/zc_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
     <style name="Theme.ZeroCase" parent="Base.Theme.ZeroCase" />

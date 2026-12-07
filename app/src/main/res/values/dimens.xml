@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="zc_space_xs">4dp</dimen>
+    <dimen name="zc_space_s">8dp</dimen>
+    <dimen name="zc_space_m">16dp</dimen>
+    <dimen name="zc_space_l">24dp</dimen>
+    <dimen name="zc_radius">6dp</dimen>
+    <dimen name="zc_stroke">1dp</dimen>
+</resources>

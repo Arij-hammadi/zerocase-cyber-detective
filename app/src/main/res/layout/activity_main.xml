@@ -1,19 +1,161 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="@color/zc_bg"
+    android:fillViewport="true">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical"
+        android:padding="@dimen/zc_space_m">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            style="@style/ZeroCase.Text.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Active investigation" />
+
+        <TextView
+            style="@style/ZeroCase.Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/zc_space_m"
+            android:text="The Fake Scholarship Email" />
+
+        <!-- Briefing panel -->
+        <LinearLayout
+            style="@style/Widget.ZeroCase.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/zc_space_m"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/ZeroCase.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/zc_magenta"
+                android:text="Case briefing" />
+
+            <TextView
+                style="@style/ZeroCase.Text.Briefing"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/zc_space_s"
+                android:text="A student received a full scholarship offer. The sender left no physical trace, only a link and a deadline." />
+        </LinearLayout>
+
+        <!-- Active (selected) panel -->
+        <LinearLayout
+            style="@style/Widget.ZeroCase.Panel.Active"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/zc_space_m"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/ZeroCase.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Evidence #01 - sender" />
+
+            <TextView
+                style="@style/ZeroCase.Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/zc_space_xs"
+                android:text="scholarships@univ-grants-office.co" />
+
+            <TextView
+                style="@style/ZeroCase.Text.Muted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Flagged: look-alike domain" />
+        </LinearLayout>
+
+        <!-- Log viewer sample -->
+        <LinearLayout
+            style="@style/Widget.ZeroCase.Panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/zc_space_m"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/ZeroCase.Text.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/zc_space_s"
+                android:text="Authentication logs" />
+
+            <TextView
+                style="@style/ZeroCase.Text.Mono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="23:58:12  LOGIN_OK    j.doe  10.0.0.12" />
+
+            <TextView
+                style="@style/ZeroCase.Text.Mono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/zc_amber"
+                android:text="00:03:47  LOGIN_FAIL  j.doe  185.220.101.4" />
+
+            <TextView
+                style="@style/ZeroCase.Text.Mono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/zc_red"
+                android:text="00:04:02  LOGIN_OK    j.doe  185.220.101.4" />
+        </LinearLayout>
+
+        <!-- Chips -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/zc_space_l"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/ZeroCase.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/zc_space_s"
+                android:backgroundTint="@color/zc_green"
+                android:textColor="@color/zc_green"
+                android:text="Beginner" />
+
+            <TextView
+                style="@style/ZeroCase.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/zc_space_s"
+                android:backgroundTint="@color/zc_cyan"
+                android:textColor="@color/zc_cyan"
+                android:text="Phishing" />
+
+            <TextView
+                style="@style/ZeroCase.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/zc_magenta"
+                android:textColor="@color/zc_magenta"
+                android:text="Pinned" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.ZeroCase.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Open investigation" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.ZeroCase.Button.Danger"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Issue warrant" />
+    </LinearLayout>
+</ScrollView>

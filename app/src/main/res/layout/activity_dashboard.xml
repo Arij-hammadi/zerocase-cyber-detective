@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/zc_bg"
+    android:orientation="vertical"
+    android:padding="@dimen/zc_space_m">
+
+    <TextView
+        style="@style/ZeroCase.Text.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/dashboard_label" />
+
+    <TextView
+        style="@style/ZeroCase.Text.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/dashboard_title" />
+
+    <TextView
+        android:id="@+id/signedInText"
+        style="@style/ZeroCase.Text.Muted"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/zc_space_xs"
+        android:layout_marginBottom="@dimen/zc_space_l" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/logoutButton"
+        style="@style/Widget.ZeroCase.Button.Danger"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/action_logout" />
+</LinearLayout>

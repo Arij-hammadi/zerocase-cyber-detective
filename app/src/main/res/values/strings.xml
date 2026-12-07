@@ -67,4 +67,9 @@
     <string name="msg_from">From: %1$s</string>
     <string name="msg_to">To: %1$s</string>
     <string name="msg_links">Links found</string>
+    <!-- Timeline -->
+    <string name="timeline_label">Timeline reconstruction</string>
+    <string name="timeline_hint">Times are hidden. Cross-check the logs and messages, then drag the events into chronological order (earliest at the top).</string>
+    <string name="timeline_hidden_time">\?\?:\?\?</string>
+    <string name="timeline_step">Step %1$d</string>
 </resources>

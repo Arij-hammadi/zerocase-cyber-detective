@@ -92,4 +92,39 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
+
+    <!-- Verdict bar (visible from every tab) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/zc_border" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/zc_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/zc_space_m"
+        android:paddingTop="@dimen/zc_space_s"
+        android:paddingEnd="@dimen/zc_space_m"
+        android:paddingBottom="@dimen/zc_space_s">
+
+        <TextView
+            android:id="@+id/verdictHint"
+            style="@style/ZeroCase.Text.Mono"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/zc_space_s"
+            android:layout_weight="1"
+            android:text="@string/verdict_bar_hint"
+            android:textSize="11sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/verdictButton"
+            style="@style/Widget.ZeroCase.Button.Danger"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/action_issue_verdict" />
+    </LinearLayout>
 </LinearLayout>

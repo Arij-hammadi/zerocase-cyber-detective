@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/zc_surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            style="@style/ZeroCase.Text.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/verdict_label"
+            android:textColor="@color/zc_magenta" />
+
+        <TextView
+            style="@style/ZeroCase.Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/zc_space_xs"
+            android:text="@string/verdict_title" />
+
+        <TextView
+            android:id="@+id/summaryText"
+            style="@style/ZeroCase.Text.Mono"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/zc_space_s"
+            android:textColor="@color/zc_cyan" />
+
+        <TextView
+            style="@style/ZeroCase.Text.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/zc_space_m"
+            android:text="@string/verdict_choose" />
+
+        <RadioGroup
+            android:id="@+id/conclusionGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/zc_space_xs" />
+
+        <TextView
+            style="@style/ZeroCase.Text.Muted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/zc_space_m"
+            android:text="@string/verdict_warning"
+            android:textColor="@color/zc_amber" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/submitButton"
+            style="@style/Widget.ZeroCase.Button.Danger"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/zc_space_m"
+            android:enabled="false"
+            android:text="@string/action_issue_verdict" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

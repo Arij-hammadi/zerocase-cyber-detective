@@ -72,4 +72,20 @@
     <string name="timeline_hint">Times are hidden. Cross-check the logs and messages, then drag the events into chronological order (earliest at the top).</string>
     <string name="timeline_hidden_time">\?\?:\?\?</string>
     <string name="timeline_step">Step %1$d</string>
+    <!-- Verdict -->
+    <string name="verdict_label">Final verdict</string>
+    <string name="verdict_title">What happened?</string>
+    <string name="verdict_summary">%1$d indicators flagged - %2$d timeline events ordered.</string>
+    <string name="verdict_choose">Select your conclusion</string>
+    <string name="verdict_warning">Submitting closes the investigation: flags, timeline and conclusion become final.</string>
+    <string name="verdict_bar_hint">Ready? Choose your conclusion.</string>
+    <string name="verdict_bar_done">Verdict issued. Answers are locked.</string>
+    <string name="verdict_confirm_title">Issue this verdict?</string>
+    <string name="verdict_confirm_message">You will not be able to change your flags, timeline or conclusion.</string>
+    <string name="action_issue_verdict">Issue verdict</string>
+    <string name="action_view_result">View result</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="result_title">Score %1$d / 100</string>
+    <string name="result_breakdown">Conclusion: %1$d / 40\nIndicators: %2$d / 40\nTimeline: %3$d / 20\n\nThe full debrief arrives in Step 12.</string>
 </resources>

@@ -12,11 +12,13 @@ import com.example.zerocase.R;
 import com.example.zerocase.data.model.CaseFile;
 import com.example.zerocase.data.repository.AuthRepository;
 import com.example.zerocase.databinding.ActivityInvestigationBinding;
+import com.example.zerocase.domain.ScoreReport;
 import com.example.zerocase.ui.common.CaseUi;
 import com.example.zerocase.ui.common.EdgeToEdgeHelper;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.tabs.TabLayoutMediator;
 
-/** Investigation workspace: header + 4 tabs sharing one InvestigationViewModel. */
+/** Investigation workspace: header + 4 tabs + verdict bar, sharing one InvestigationViewModel. */
 public class InvestigationActivity extends AppCompatActivity {
 
     private static final String EXTRA_CASE_ID = "com.example.zerocase.extra.CASE_ID";
@@ -25,6 +27,7 @@ public class InvestigationActivity extends AppCompatActivity {
     };
 
     private ActivityInvestigationBinding binding;
+    private InvestigationViewModel viewModel;
 
     /** The only way to open this screen: guarantees the case id is always provided. */
     public static Intent newIntent(Context context, String caseId) {
@@ -46,7 +49,7 @@ public class InvestigationActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         EdgeToEdgeHelper.applyInsets(binding.getRoot());
 
-        InvestigationViewModel viewModel = new ViewModelProvider(this).get(InvestigationViewModel.class);
+        viewModel = new ViewModelProvider(this).get(InvestigationViewModel.class);
         viewModel.load(caseId);
 
         binding.backButton.setOnClickListener(v -> finish());
@@ -57,9 +60,24 @@ public class InvestigationActivity extends AppCompatActivity {
         new TabLayoutMediator(binding.tabs, binding.pager,
                 (tab, position) -> tab.setText(TAB_TITLES[position])).attach();
 
+        binding.verdictButton.setOnClickListener(v -> {
+            ScoreReport existing = viewModel.getResult().getValue();
+            if (existing != null) {
+                showResult(existing);   // already submitted: just show the result again
+            } else if (getSupportFragmentManager().findFragmentByTag(VerdictSheet.TAG) == null) {
+                new VerdictSheet().show(getSupportFragmentManager(), VerdictSheet.TAG);
+            }
+        });
+
         viewModel.getCase().observe(this, this::showHeader);
         viewModel.getFlagged().observe(this, flagged ->
                 binding.flagCount.setText(getString(R.string.flags_count, flagged.size())));
+        viewModel.getResult().observe(this, report -> {
+            if (report == null) return;
+            binding.verdictHint.setText(R.string.verdict_bar_done);
+            binding.verdictButton.setText(R.string.action_view_result);
+            if (viewModel.markResultShown()) showResult(report);   // once, not on every rotation
+        });
         viewModel.getError().observe(this, message -> {
             if (message != null) {
                 Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
@@ -74,5 +92,15 @@ public class InvestigationActivity extends AppCompatActivity {
         binding.caseTitle.setText(c.getTitle());
         binding.difficultyChip.setText(c.getDifficulty());
         CaseUi.tintChip(binding.difficultyChip, CaseUi.difficultyColor(this, c.getDifficulty()));
+    }
+
+    /** TEMPORARY (Step 11): replaced by the Debrief screen + Firestore save in Step 12. */
+    private void showResult(ScoreReport r) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.result_title, r.getTotal()))
+                .setMessage(getString(R.string.result_breakdown,
+                        r.getConclusionPoints(), r.getIndicatorPoints(), r.getTimelinePoints()))
+                .setPositiveButton(R.string.action_ok, null)
+                .show();
     }
 }

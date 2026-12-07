@@ -53,4 +53,18 @@
     <string name="placeholder_logs">Log viewer - built in Step 9</string>
     <string name="placeholder_messages">Messages - built in Step 9</string>
     <string name="placeholder_timeline">Timeline - built in Step 10</string>
+    <!-- Logs -->
+    <string name="logs_label">Authentication and access logs</string>
+    <string name="logs_hint">Filter the logs, then tap a line to inspect and flag it.</string>
+    <string name="logs_search_hint">Filter by user, IP, action, detail...</string>
+    <string name="logs_count">%1$d / %2$d entries</string>
+    <string name="logs_columns">TIME      ACTOR          IP</string>
+
+    <!-- Messages -->
+    <string name="messages_label">Intercepted messages</string>
+    <string name="messages_hint">Links are shown as text only. Never open a suspicious link.</string>
+    <string name="messages_empty">No message in this case.</string>
+    <string name="msg_from">From: %1$s</string>
+    <string name="msg_to">To: %1$s</string>
+    <string name="msg_links">Links found</string>
 </resources>

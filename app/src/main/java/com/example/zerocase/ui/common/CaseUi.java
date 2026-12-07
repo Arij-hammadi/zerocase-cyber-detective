@@ -32,6 +32,19 @@ public final class CaseUi {
         return ContextCompat.getColor(context, color);
     }
 
+    /** Log severity: OK = green, INFO = cyan, WARN = amber, FAIL = red. */
+    public static int statusColor(Context context, String status) {
+        String s = status == null ? "" : status.toUpperCase();
+        int color;
+        switch (s) {
+            case "OK":   color = R.color.zc_green; break;
+            case "WARN": color = R.color.zc_amber; break;
+            case "FAIL": color = R.color.zc_red;   break;
+            default:     color = R.color.zc_cyan;  break;
+        }
+        return ContextCompat.getColor(context, color);
+    }
+
     /** Colors a chip (ZeroCase.Chip style): text + outline in the same color. */
     public static void tintChip(TextView chip, int color) {
         chip.setTextColor(color);
